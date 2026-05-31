@@ -1,0 +1,23 @@
+name: Daily Crypto Bot
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # รันทุกวันเวลา 08:00 น. ตามเวลาไทย
+  workflow_dispatch: # ให้เรากดปุ่มรันมือได้ในหน้าเว็บ
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Install dependencies
+        run: pip install line-bot-sdk requests python-dotenv
+      - name: Run bot
+        env:
+          LINE_TOKEN: ${{ secrets.LINE_TOKEN }}
+          USER_ID: ${{ secrets.USER_ID }}
+        run: python main.py
